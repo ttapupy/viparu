@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = (
     "README.md", "USAGE.md", "DEVELOPMENT.md", "THIRD_PARTY.md", "LICENSE", "screenshot.png",
     "index.theme", "install-gtk.sh", "color-palette.json", "color-palette.scss",
-    "theme-variants.json", "theme-variant", "screenshot_brown.png",
+    "theme-variants.json", "theme-variant", "screenshot_brown.png", "screenshot_emerald.png",
 )
 DIRECTORIES = (
     "assets", "common", "gnome-shell", "gtk-3.0", "gtk-4.0", "licenses",

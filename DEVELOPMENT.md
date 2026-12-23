@@ -76,9 +76,8 @@ retain gold. Disabled states retain their insensitive styling.
 Brown swaps GTK surfaces: `linen` content/window backgrounds and pale cards
 (60% `white` / 40% `linen`), with `ocean` for both general and control GTK accents.
 Dark headers and window-dot colors are unchanged. Each variant has a fixed
-appearance for light and dark requests. The README shows two variants:
-`screenshot.png` for Nile Blue and `screenshot_brown.png` for Brown. Both images
-are included in each release archive.
+appearance for light and dark requests. The README shows all three variants. Each release archive includes
+`screenshot.png`, `screenshot_brown.png` and `screenshot_emerald.png`.
 
 Emerald uses `emerald_graphite` (`#1B2120`) for active and inactive GTK headers, slightly darker than its `#222928` sidebar. It uses `emerald_base` (`#1f342f`) before the shared sidebar darkening and
 `cascade` for the shared sidebar/Shell hover mix. `emerald_green` (`#007653`)

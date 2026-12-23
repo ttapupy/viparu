@@ -24,8 +24,7 @@ standalone source+compiled directories in `dist/themes/`; copy them into `~/.the
 without renaming them. This does not rebuild or modify local root styles or the desktop.
 
 `Viparu-Nile-Blue` preserves the original appearance unchanged. See the
-[README screenshots](README.md#screenshots) for Nile Blue and Brown: `screenshot.png`
-shows Nile Blue and `screenshot_brown.png` shows Brown. Each variant retains its
+[README screenshots](README.md#screenshots) for Nile Blue, Brown and Emerald. Each variant retains its
 own fixed mixed light/dark appearance for both light and dark requests.
 
 `Viparu-Brown` uses an 80% `cocoa` / 20% `rose_taupe` sidebar base, then the

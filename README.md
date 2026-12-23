@@ -24,6 +24,9 @@ All three keep the same mixed light-and-dark appearance in GNOME Light and Dark 
 
 ![Viparu-Brown theme](screenshot_brown.png)
 
+### Emerald
+
+![Viparu-Emerald in GNOME Tweaks, Files and Quick Settings](screenshot_emerald.png)
 
 ## Quick start
 
