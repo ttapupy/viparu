@@ -28,7 +28,7 @@ def load_variants(root=ROOT):
             raise ValueError(f"Invalid variant ID: {key!r}")
         required = {"name", "sidebar_base", "sidebar_hover"}
         if (not isinstance(variant, dict) or not required.issubset(variant)
-                or set(variant) - required - {"shell_accent", "shell_toggle_bg", "shell_toggle_fg", "sidebar_selection", "sidebar_selection_fg", "sidebar_tint", "swap_content_surfaces", "gtk_accent", "shell_toggle_focus_fg", "shell_checked_focus_bg", "shell_icon_focus_fg", "shell_unchecked_focus_bg", "shell_checked_focus_fg"}):
+                or set(variant) - required - {"header_bg", "header_hover_tint", "path_selection_bg", "shell_accent", "shell_toggle_bg", "shell_toggle_fg", "sidebar_selection", "sidebar_selection_fg", "sidebar_tint", "swap_content_surfaces", "gtk_accent", "shell_toggle_focus_fg", "shell_checked_focus_bg", "shell_icon_focus_fg", "shell_unchecked_focus_bg", "shell_checked_focus_fg"}):
             raise ValueError(f"Invalid variant definition: {key}")
         for flag in ("swap_content_surfaces",):
             if flag in variant and not isinstance(variant[flag], bool):
@@ -39,7 +39,7 @@ def load_variants(root=ROOT):
         if name in names:
             raise ValueError(f"Duplicate theme name: {name}")
         names.add(name)
-        for role in ("sidebar_base", "sidebar_hover", "shell_accent", "shell_toggle_bg", "shell_toggle_fg", "sidebar_selection", "sidebar_selection_fg", "sidebar_tint", "gtk_accent", "shell_toggle_focus_fg", "shell_checked_focus_bg", "shell_icon_focus_fg", "shell_unchecked_focus_bg", "shell_checked_focus_fg"):
+        for role in ("header_bg", "header_hover_tint", "path_selection_bg", "sidebar_base", "sidebar_hover", "shell_accent", "shell_toggle_bg", "shell_toggle_fg", "sidebar_selection", "sidebar_selection_fg", "sidebar_tint", "gtk_accent", "shell_toggle_focus_fg", "shell_checked_focus_bg", "shell_icon_focus_fg", "shell_unchecked_focus_bg", "shell_checked_focus_fg"):
             if role not in variant:
                 continue
             color = variant[role]
@@ -72,7 +72,7 @@ def generate_variant(root=ROOT):
         assignments += f"$gp-shell-toggle-bg: ${variant['shell_toggle_bg']};\n"
     if "shell_toggle_fg" in variant:
         assignments += f"$gp-shell-toggle-fg: ${variant['shell_toggle_fg']};\n"
-    for role in ("shell_unchecked_focus_bg", "shell_checked_focus_fg"):
+    for role in ("header_bg", "header_hover_tint", "path_selection_bg", "shell_unchecked_focus_bg", "shell_checked_focus_fg"):
         if role in variant:
             assignments += f"$gp-{role.replace('_', '-')}: ${variant[role]};\n"
     if "shell_icon_focus_fg" in variant:

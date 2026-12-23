@@ -80,7 +80,7 @@ appearance for light and dark requests. The README shows two variants:
 `screenshot.png` for Nile Blue and `screenshot_brown.png` for Brown. Both images
 are included in each release archive.
 
-Emerald uses `emerald_base` (`#1f342f`) before the shared sidebar darkening and
+Emerald uses `emerald_graphite` (`#1B2120`) for active and inactive GTK headers, slightly darker than its `#222928` sidebar. It uses `emerald_base` (`#1f342f`) before the shared sidebar darkening and
 `cascade` for the shared sidebar/Shell hover mix. `emerald_green` (`#007653`)
 supplies sidebar selection, Shell accent, checked toggle backgrounds and both
 GTK accents. Sidebar selections and checked toggles have `linen` foregrounds.
@@ -102,6 +102,9 @@ All optional fields are listed below. Omitting a field uses the shared fallback,
 
 | Optional field | Meaning | Behavior when omitted |
 | --- | --- | --- |
+| `header_bg` | GTK header surface color | `almost_black` |
+| `path_selection_bg` | Nautilus GTK 4 editable path selection background, paired with the header color for text | Native selection |
+| `header_hover_tint` | Mix 35% of this color into the header background for hovered buttons and raised header controls | `dark_coral` (`cascade` for Emerald) |
 | `sidebar_tint` | Mix a fixed 20% of this palette color into 80% `sidebar_base`, before the shared darkening | Use `sidebar_base` directly before darkening |
 | `sidebar_selection` | Override sidebar selection background | Shared `warm_orange` selection |
 | `sidebar_selection_fg` | Sidebar selection text/icons | Shared `almost_black` selection foreground |

@@ -25,6 +25,9 @@
   },
   "emerald": {
     "name": "Viparu-Emerald",
+    "header_bg": "emerald_graphite",
+    "header_hover_tint": "cascade",
+    "path_selection_bg": "cascade",
     "sidebar_base": "emerald_base",
     "sidebar_hover": "cascade",
     "sidebar_selection": "emerald_green",

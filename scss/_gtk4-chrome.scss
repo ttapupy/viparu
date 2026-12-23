@@ -158,6 +158,14 @@ headerbar, .titlebar {
   }
 }
 
+$gp-path-selection-bg: null !default;
+@if $gp-path-selection-bg != null {
+  .nautilus-window headerbar .linked > entry text selection {
+    background-color: $gp-path-selection-bg;
+    color: $gp-header-bg;
+  }
+}
+
 // Paint outside backdrop-faded window handles without changing native geometry.
 toolbarview > .top-bar {
   background-color: $gp-header-bg;

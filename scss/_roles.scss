@@ -27,7 +27,7 @@ $gp-window-control-fg: $almost_black;
 $gp-window-control-backdrop-bg: $bronco;
 
 // Keep the header dark; configure the sidebar surface independently.
-$gp-header-bg: $almost_black;
+$gp-header-bg: $almost_black !default;
 
 $gp-sidebar-bg: mix($gp-sidebar-base, $almost_black, 60%);
 $gp-sidebar-fg: $linen;
@@ -35,7 +35,8 @@ $gp-sidebar-hover-bg: mix($gp-sidebar-hover-color, $gp-sidebar-bg, 85%);
 $gp-sidebar-font-weight: 500;
 $gp-chrome-fg:mix($pale_spring_bud, $linen, 60%);
 $gp-chrome-muted-fg: $bronco;
-$gp-chrome-hover-bg: mix($dark_coral, $gp-header-bg, 35%);
+$gp-header-hover-tint: $dark_coral !default;
+$gp-chrome-hover-bg: mix($gp-header-hover-tint, $gp-header-bg, 35%);
 
 // Accents and states. The folder color is reserved, not an icon theme override.
 $gp-accent-bg: $bondi_blue !default;

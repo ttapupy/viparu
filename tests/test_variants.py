@@ -28,6 +28,9 @@ builder = load_script("variant_test_builder", "build-theme.py")
 
 # Public configuration keys and their generated semantic assignments.
 OPTIONAL_MAPPINGS = {
+    "header_bg": ("gp-header-bg",),
+    "path_selection_bg": ("gp-path-selection-bg",),
+    "header_hover_tint": ("gp-header-hover-tint",),
     "shell_accent": ("gp-shell-accent-override",),
     "shell_toggle_bg": ("gp-shell-toggle-bg",),
     "shell_toggle_fg": ("gp-shell-toggle-fg",),
