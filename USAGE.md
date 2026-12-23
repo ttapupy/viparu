@@ -2,8 +2,9 @@
 
 ## 1. Install the theme directory
 
-Extract `Viparu-Nile-Blue.tar.gz` or `Viparu-Brown.tar.gz` into `~/.themes/`,
-keeping the exact display/folder name `Viparu-Nile-Blue` or `Viparu-Brown`.
+Extract the archive for `Viparu-Nile-Blue`, `Viparu-Brown` or `Viparu-Emerald`
+into `~/.themes/`, keeping its exact top-level folder name. If your local build
+uses the former name `Viparu-Smaragd`, keep that folder name and select it in Tweaks.
 For example:
 
 ```text
@@ -18,12 +19,12 @@ For example:
 
 Keep the remaining source, documentation and license files as well. Compiled CSS
 and artwork are supplied; building is only necessary after changing the sources.
-Alternatively, `python3 -B scripts/build-theme.py --variants` creates both complete
+Alternatively, `python3 -B scripts/build-theme.py --variants` creates all three complete
 standalone source+compiled directories in `dist/themes/`; copy them into `~/.themes/`
 without renaming them. This does not rebuild or modify local root styles or the desktop.
 
 `Viparu-Nile-Blue` preserves the original appearance unchanged. See the
-[README screenshots](README.md#screenshots) for both variants: `screenshot.png`
+[README screenshots](README.md#screenshots) for Nile Blue and Brown: `screenshot.png`
 shows Nile Blue and `screenshot_brown.png` shows Brown. Each variant retains its
 own fixed mixed light/dark appearance for both light and dark requests.
 
@@ -38,13 +39,19 @@ GTK content is `linen`, cards use the pale 60% `white` / 40% `linen` mix, and
 both general and control GTK accents use `ocean`. Dark headers and window-dot
 colors remain unchanged.
 
+`Viparu-Emerald` (ID `emerald`, formerly `smaragd`) pairs dark green sidebars
+and muted green hover with emerald selections and linen selection text. GTK
+uses linen content, pale cards and emerald accents. Checked Shell toggles use
+linen on emerald; on hover or keyboard focus they use oxblood on `cascade`.
+Unchecked toggles use oxblood on the pale silver/linen mix in those states.
+
 Run all installation commands as your desktop user, **not with sudo**. They do
 not require administrator access or a network connection.
 
 ## 2. Enable the GNOME Shell component (optional)
 
 Install and enable the **User Themes** GNOME Shell extension using your
-distribution's extension tools. Then select **Viparu-Nile-Blue** or **Viparu-Brown**
+distribution's extension tools. Then select the installed variant by its exact folder name
 as the Shell theme in GNOME Tweaks.
 
 The included sources target GNOME Shell 51. Other versions and dock extensions
@@ -54,7 +61,7 @@ not install extensions, select a Shell theme or replace GDM's login-screen theme
 ## 3. Select the GTK theme
 
 In **GNOME Tweaks → Appearance → Legacy Applications**, select
-**Viparu-Nile-Blue** or **Viparu-Brown**, matching your Shell selection.
+the same variant name you chose for Shell.
 The setting's name can vary with the desktop version.
 This selects the ordinary GTK theme, including GTK 3 and GTK 4 applications that
 honor the theme setting.
@@ -159,7 +166,7 @@ Do not discard the installer's state or original backups during an update.
 
 **There is no single switch for all components.** Copy the built standalone
 folder or extract its release archive into `~/.themes/`, keeping the exact
-`Viparu-Nile-Blue/` or `Viparu-Brown/` folder name. Select the destination's
+folder name supplied by the build or archive. Select the destination's
 **Legacy Applications** and **Shell** themes separately in Tweaks (Shell needs
 User Themes). For the libadwaita user layer, explicitly run the installer from
 **inside that destination directory** (for example `~/.themes/Viparu-Brown/`):
@@ -169,13 +176,13 @@ User Themes). For the libadwaita user layer, explicitly run the installer from
 ```
 
 The unchanged `install-gtk.sh` uses shared `viparu` ownership/backup state across
-both variants and the old theme. This retargets links or refreshes copies while
+all three variants and the old theme. This retargets links or refreshes copies while
 retaining the current link/copy mode and original pre-Viparu backups; do not
 uninstall first or rename the state directory. Select the matching **Legacy
 Applications** and **Shell** themes separately in Tweaks, then restart applications.
 
-Existing `Viparu` users can keep their original directory while migrating and
-select the new names. No desktop settings are changed automatically.
+If migrating from `Viparu` or a local `Viparu-Smaragd`, keep the original
+directory in place until you have selected the new theme and updated any GTK 4 links. No desktop settings are changed automatically.
 
 Each extracted archive contains its own plain `theme-variant` file.
 `python3 -B scripts/build-theme.py` rebuilds that selected local theme, preserving

@@ -9,6 +9,9 @@
 $gp-shell-toggle-bg: null !default;
 $gp-shell-toggle-fg: $gp-shell-accent-fg !default;
 $gp-shell-toggle-focus-fg: null !default;
+$gp-shell-checked-focus-bg: null !default;
+$gp-shell-checked-focus-fg: null !default;
+$gp-shell-unchecked-focus-bg: mix($silver, $linen, 70%) !default;
 @if $gp-shell-toggle-bg != null {
   @each $selector, $background in (
     '.quick-toggle:checked': $gp-shell-toggle-bg,
@@ -21,8 +24,15 @@ $gp-shell-toggle-focus-fg: null !default;
       &:active { @include button(active, $c: $background, $tc: $gp-shell-toggle-fg, $style: default); }
       &:insensitive { @include button(insensitive, $c: $background, $tc: $gp-shell-toggle-fg, $style: default); }
       @if $gp-shell-toggle-focus-fg != null {
-        &:hover, &:focus { color: $gp-shell-toggle-focus-fg; }
-        &:insensitive:hover, &:insensitive:focus {
+        &:hover, &:focus, &:focus:hover {
+          color: if($gp-shell-checked-focus-fg != null, $gp-shell-checked-focus-fg, $gp-shell-toggle-focus-fg);
+          @if $gp-shell-checked-focus-fg != null { box-shadow: inset 0 0 0 2px $gp-shell-checked-focus-fg !important; }
+        }
+        @if $gp-shell-checked-focus-bg != null {
+          &:hover, &:focus, &:focus:hover { background-color: $gp-shell-checked-focus-bg; }
+        }
+        &:insensitive:hover, &:insensitive:focus, &:insensitive:focus:hover {
+          @if $gp-shell-checked-focus-fg != null { box-shadow: none !important; }
           @include button(insensitive, $c: $background, $tc: $gp-shell-toggle-fg, $style: default);
         }
       }
@@ -34,15 +44,24 @@ $gp-shell-toggle-focus-fg: null !default;
   }
 }
 
+$gp-shell-icon-focus-fg: if($gp-shell-toggle-focus-fg != null, $gp-shell-toggle-focus-fg, $gp-accent-on-light) !default;
+.quick-settings-system-item .icon-button {
+  &:hover, &:focus, &:focus:hover {
+    color: $gp-shell-icon-focus-fg;
+    background-color: if($gp-shell-checked-focus-bg != null, $gp-shell-checked-focus-bg, $gp-shell-accent-bg);
+  }
+  &:insensitive:hover, &:insensitive:focus, &:insensitive:focus:hover {
+    @include button(insensitive);
+  }
+}
+
 @if $gp-shell-toggle-focus-fg != null {
-  // A pale surface keeps the dark hover text readable on unchecked toggles.
-  $toggle-hover-bg: mix($silver, $linen, 70%);
   .quick-toggle, .quick-toggle-has-menu .quick-toggle-menu-button {
-    &:hover, &:focus {
+    &:hover, &:focus, &:focus:hover {
       color: $gp-shell-toggle-focus-fg;
-      background-color: $toggle-hover-bg;
+      background-color: $gp-shell-unchecked-focus-bg;
     }
-    &:insensitive:hover, &:insensitive:focus {
+    &:insensitive:hover, &:insensitive:focus, &:insensitive:focus:hover {
       @include button(insensitive);
     }
   }

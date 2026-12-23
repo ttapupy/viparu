@@ -48,6 +48,8 @@ $gp-selection-bg: $warm_orange;
 $gp-sidebar-selection-bg: $gp-selection-bg !default;
 $gp-selection-hover-bg: $pale_spring_bud;
 $gp-selection-fg: $almost_black;
+$gp-sidebar-selection-fg: $gp-selection-fg !default;
+$gp-sidebar-selection-hover-bg: if(lightness($gp-sidebar-selection-fg) > 50%, darken($gp-sidebar-selection-bg, 5%), $gp-selection-hover-bg);
 $gp-focus-ring: $carmine;
 $gp-control-bg: $white;
 $gp-control-border: rgba($chathams_blue, 0.25);

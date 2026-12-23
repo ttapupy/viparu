@@ -212,10 +212,10 @@ placessidebar row, stacksidebar row {
   }
   &:selected, &:selected:backdrop {
     background-color: $gp-sidebar-selection-bg;
-    color: $gp-selection-fg;
+    color: $gp-sidebar-selection-fg;
     box-shadow: none;
     label, image { color: inherit; }
-    &:hover { background-color: $gp-selection-hover-bg; }
+    &:hover { background-color: $gp-sidebar-selection-hover-bg; }
     &:focus-visible { outline-color: $gp-accent-on-light; }
   }
 }

@@ -2,7 +2,13 @@
   "nile-blue": {
     "name": "Viparu-Nile-Blue",
     "sidebar_base": "chathams_blue",
-    "sidebar_hover": "silk_blue"
+    "sidebar_hover": "silk_blue",
+    "shell_toggle_bg": "warm_orange",
+    "shell_toggle_focus_fg": "white",
+    "shell_unchecked_focus_bg": "nile_focus_blue",
+    "shell_checked_focus_fg": "deep_nile",
+    "shell_checked_focus_bg": "warm_orange",
+    "shell_icon_focus_fg": "chathams_blue"
   },
   "brown": {
     "name": "Viparu-Brown",
@@ -16,5 +22,19 @@
     "sidebar_selection": "tulip_tree",
     "swap_content_surfaces": true,
     "gtk_accent": "ocean"
+  },
+  "emerald": {
+    "name": "Viparu-Emerald",
+    "sidebar_base": "emerald_base",
+    "sidebar_hover": "cascade",
+    "sidebar_selection": "emerald_green",
+    "sidebar_selection_fg": "linen",
+    "shell_accent": "emerald_green",
+    "shell_toggle_bg": "emerald_green",
+    "shell_toggle_fg": "linen",
+    "shell_toggle_focus_fg": "oxblood",
+    "shell_checked_focus_bg": "cascade",
+    "gtk_accent": "emerald_green",
+    "swap_content_surfaces": true
   }
 }

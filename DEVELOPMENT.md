@@ -37,23 +37,24 @@ links, so restart applications to load them. Copy installations need an explicit
 python3 -B scripts/build-theme.py --variants
 ```
 
-This builds **both** complete standalone source+compiled theme directories:
+This builds a complete standalone source+compiled directory for each manifest entry.
+The release layout is:
 
 ```text
 dist/themes/Viparu-Nile-Blue/
 dist/themes/Viparu-Brown/
+dist/themes/Viparu-Emerald/
 ```
 
 It does not rebuild or modify local root styles or the desktop. Each directory
 includes its own `theme-variant` and can be copied directly into `~/.themes/`.
-Keep the exact display/folder names `Viparu-Nile-Blue` and `Viparu-Brown`.
-To build only one standalone copy, use `--variant brown` or `--variant nile-blue`
-instead of `--variants`. Neither option changes the local `theme-variant` selection.
+Keep each exact display/folder name. To build only one standalone copy, use
+`--variant ID` instead of `--variants`. Neither option changes the local selection.
 
 ## Palette and customization
 
 - Edit shared `color-palette.json` for raw colors.
-- `theme-variants.json` maps `nile-blue` and `brown` IDs to exact names and
+- `theme-variants.json` maps variant IDs to exact names and
   palette-based role overrides; see the field reference below.
 - The plain `theme-variant` file selects the root checkout's local variant.
 - Edit shared `scss/_roles.scss` for semantic assignments, window-outline geometry
@@ -75,9 +76,17 @@ retain gold. Disabled states retain their insensitive styling.
 Brown swaps GTK surfaces: `linen` content/window backgrounds and pale cards
 (60% `white` / 40% `linen`), with `ocean` for both general and control GTK accents.
 Dark headers and window-dot colors are unchanged. Each variant has a fixed
-appearance for light and dark requests. The README shows both variants:
+appearance for light and dark requests. The README shows two variants:
 `screenshot.png` for Nile Blue and `screenshot_brown.png` for Brown. Both images
 are included in each release archive.
+
+Emerald uses `emerald_base` (`#1f342f`) before the shared sidebar darkening and
+`cascade` for the shared sidebar/Shell hover mix. `emerald_green` (`#007653`)
+supplies sidebar selection, Shell accent, checked toggle backgrounds and both
+GTK accents. Sidebar selections and checked toggles have `linen` foregrounds.
+On hover or keyboard focus, enabled toggles use `oxblood` (`#641B24`): checked
+backgrounds change to `cascade`, unchecked backgrounds use the silver/linen mix.
+GTK content and card surfaces are swapped as in Brown.
 
 ### `theme-variants.json` field reference
 
@@ -89,17 +98,21 @@ The required sidebar base is darkened with 40% `almost_black`; sidebar hover
 mixes 85% of its specified color with 15% of that darkened background and also
 supplies the shared Shell hover role.
 
-All optional fields are listed below. Omitting them retains the original Nile
-Blue defaults; no Brown overrides are implicitly applied to Nile Blue.
+All optional fields are listed below. Omitting a field uses the shared fallback, not another variant's overrides.
 
 | Optional field | Meaning | Behavior when omitted |
 | --- | --- | --- |
 | `sidebar_tint` | Mix a fixed 20% of this palette color into 80% `sidebar_base`, before the shared darkening | Use `sidebar_base` directly before darkening |
 | `sidebar_selection` | Override sidebar selection background | Shared `warm_orange` selection |
+| `sidebar_selection_fg` | Sidebar selection text/icons | Shared `almost_black` selection foreground |
 | `shell_accent` | Override the Shell accent role | Shared `warm_orange` selection |
 | `shell_toggle_bg` | Override checked quick-toggle backgrounds (the checked menu button also mixes in Shell foreground) | No separate toggle-background override; keep ordinary Shell styling |
 | `shell_toggle_fg` | Checked quick-toggle text/icon color when the toggle-background override is enabled | Shell accent foreground (`almost_black`) |
-| `shell_toggle_focus_fg` | Text/icon color on **both hover and keyboard focus** for enabled checked and unchecked quick toggles/menu buttons; also enables the pale 70% `silver` / 30% `linen` unchecked hover/focus background. Checked toggles retain their active background | No separate hover/focus foreground or pale-background override; keep ordinary states |
+| `shell_toggle_focus_fg` | Text/icon color on **both hover and keyboard focus** for enabled checked and unchecked quick toggles/menu buttons; also enables the pale 70% `silver` / 30% `linen` unchecked hover/focus background. Checked toggles retain their active background unless overridden | No separate hover/focus foreground or pale-background override; keep ordinary states |
+| `shell_unchecked_focus_bg` | Unchecked toggle hover/focus background | With `shell_toggle_focus_fg`, use the silver/linen mix |
+| `shell_checked_focus_fg` | Checked toggle hover/focus foreground | Use the toggle hover/focus foreground if set |
+| `shell_checked_focus_bg` | Checked toggle hover/focus background | Keep the active background when toggle overrides apply |
+| `shell_icon_focus_fg` | Shell icon-button hover/focus foreground | No variant-specific icon override |
 | `swap_content_surfaces` | Boolean: `true` swaps GTK content/window and card backgrounds | `false`: pale content/window backgrounds (60% `white` / 40% `linen`), `linen` cards |
 | `gtk_accent` | Maps to **both** `$gp-accent-bg` (general GTK accent) and `$gp-control-accent-bg` (control accent) | General `bondi_blue`, control `silk_blue` |
 
@@ -107,8 +120,9 @@ Optional palette fields generate role overrides, while `swap_content_surfaces`
 must be a JSON boolean. `shell_toggle_fg` and the checked hover/focus foreground
 extension are applied with `shell_toggle_bg`; the unchecked hover/focus override
 is enabled by `shell_toggle_focus_fg` itself. Shared roles and Shell defaults
-provide the fallback behavior, leaving the minimal `nile-blue` definition and
-its original appearance unchanged.
+provide the fallback behavior, with explicit overrides taking precedence. Nile Blue sets
+`white` on `nile_focus_blue` for unchecked hover/focus, `deep_nile` on
+`warm_orange` for checked hover/focus, and `chathams_blue` for icon focus.
 
 The 18px window dots use `tulip_tree` for minimize, `cascade` for maximize,
 `carmine` for close and `bronco` when inactive. Their source glyphs live in
@@ -118,7 +132,8 @@ folders. Native hit targets and header sizing are retained.
 The GTK 4 user layer paints toolbar backgrounds outside backdrop-faded handles.
 Its single 1px outline becomes an opaque darker mix when inactive, keeping the
 same edge color over light and dark surfaces. Switches and grouped choices use
-blue control roles independently of warm selection colors (`ocean` for Brown).
+control roles independently of selection colors (`ocean` for Brown,
+`emerald_green` for Emerald).
 Some vendored artwork retains its upstream colors.
 
 `$gp-folder-color` is reserved for future artwork; it does not recolor the icon
@@ -159,11 +174,11 @@ into the libadwaita user layer. The separate entry points are intentional.
 
 | Script | Purpose | Writes |
 | --- | --- | --- |
-| `scripts/build-theme.py` | Rebuild selected local theme; `--variants` builds both standalone themes, `--variant ID` builds one instead | Local generated palette/variant assignments, Shell staging, CSS and assets; with `--variants`, `dist/themes/Viparu-Nile-Blue/` and `dist/themes/Viparu-Brown/` without rebuilding/modifying root styles |
+| `scripts/build-theme.py` | Rebuild selected local theme; `--variants` builds all standalone themes, `--variant ID` builds one instead | Local generated palette/variant assignments, Shell staging, CSS and assets; with `--variants`, `dist/themes/<manifest name>/` for each variant without rebuilding/modifying root styles |
 | `scripts/palette.py` | Generate SCSS from the JSON palette | `color-palette.scss`; `--check` is read-only |
 | `gnome-shell/prepare_sources.py` | Transform the vendored Shell source copies | `gnome-shell/.build/scss/`; `--check` is read-only |
 | `install-gtk.sh` | Explicit GTK 4 user installation and removal | Three config entries plus backup/ownership state; `--status` is read-only |
-| `scripts/package-theme.py` | Build and package both variants by default; optional `--variant nile-blue` or `--variant brown` | Standalone variant outputs and corresponding `dist/Viparu-Nile-Blue.tar.gz` / `dist/Viparu-Brown.tar.gz` |
+| `scripts/package-theme.py` | Build and package all variants by default; `--variant ID` selects one | Standalone variant outputs and corresponding `dist/<manifest name>.tar.gz` archives |
 
 The vendored `scss/yaru/*/render-assets.sh` files are upstream artwork-maintenance
 helpers, not project installation/build commands. Pre-rendered artwork is
@@ -177,22 +192,24 @@ From the project root:
 python3 -B scripts/package-theme.py
 ```
 
-This builds and packages both variants by default:
+This invokes the standalone build before archiving all three variants. With the
+release names the archives are:
 
 ```text
 dist/Viparu-Nile-Blue.tar.gz
 dist/Viparu-Brown.tar.gz
+dist/Viparu-Emerald.tar.gz
 ```
 
-To package only one, use either command:
+To package only one, pass its manifest ID. Examples:
 
 ```sh
 python3 -B scripts/package-theme.py --variant nile-blue
 python3 -B scripts/package-theme.py --variant brown
+python3 -B scripts/package-theme.py --variant emerald
 ```
 
-Each archive contains its exact top-level `Viparu-Nile-Blue/` or `Viparu-Brown/`
-directory, matching its display name and `index.theme`, with compiled styles,
+Each archive contains one top-level theme directory, matching its display name and `index.theme`, with compiled styles,
 runtime artwork, corresponding sources, installer, documentation, developer checks
 and license notices. Its own `theme-variant` ensures a default rebuild preserves
 that variant's identity and colors. Keep the folder name when extracting into
@@ -203,8 +220,8 @@ It includes current files, including uncommitted source edits, so review changes
 before release. Standalone builds leave local root styles and desktop settings alone.
 
 There is no single runtime variant switch. Copy a standalone output directory or
-extract its archive into `~/.themes/`, preserving the exact `Viparu-Nile-Blue/`
-or `Viparu-Brown/` name. Select matching **Legacy Applications** and **Shell**
+extract its archive into `~/.themes/`, preserving its exact top-level
+folder name. Select matching **Legacy Applications** and **Shell**
 themes separately in Tweaks (with User Themes enabled for Shell), and explicitly
 run `./install-gtk.sh --update` from the destination folder for the libadwaita
 user layer. Shared installer state preserves the current link/copy mode and the
@@ -284,7 +301,9 @@ On the targeted GNOME Shell 51 session, select each variant and check:
   hardware or alter unrelated desktop settings merely to manufacture one.
 - Brown: checked controls retain gold backgrounds; unchecked hover/focus uses
   the pale silver/linen background, with readable brownish-red text/icons.
-- Nile Blue: no Brown-specific hover or focus colors leak into its appearance.
+- Emerald: checked controls change from linen on emerald to oxblood on `cascade`;
+  unchecked hover/focus uses oxblood on the pale silver/linen background.
+- Nile Blue: check its blue/orange states independently of Brown and Emerald.
 
 Record the actual Shell version, relevant extensions and checked states with
 release notes. Screenshots establish only the visible states they capture; do

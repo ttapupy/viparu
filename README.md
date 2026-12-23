@@ -4,14 +4,15 @@ Viparu is a Yaru-based theme for **GTK 3, GTK 4 and GNOME Shell**, combining
 light content areas, dark headers and sidebars, warm highlights and colored
 window buttons.
 
-Choose between two color variants:
+Choose from three color variants:
 
 | Variant | Appearance | Theme name |
 | --- | --- | --- |
 | **Nile Blue** | Petrol-blue sidebars, light content areas and orange highlights | `Viparu-Nile-Blue` |
 | **Brown** | Warm brown sidebars, cream content areas, light cards and gold highlights | `Viparu-Brown` |
+| **Emerald** | Dark green sidebars, linen content areas, light cards and emerald selections | `Viparu-Emerald` |
 
-Both keep the same mixed light-and-dark appearance in GNOME Light and Dark modes.
+All three keep the same mixed light-and-dark appearance in GNOME Light and Dark modes.
 
 ## Screenshots
 
@@ -26,12 +27,12 @@ Both keep the same mixed light-and-dark appearance in GNOME Light and Dark modes
 
 ## Quick start
 
-1. Download `Viparu-Nile-Blue.tar.gz` or `Viparu-Brown.tar.gz` from
+1. Choose the archive for your variant (for example `Viparu-Nile-Blue.tar.gz`) from
    [Releases](https://github.com/ttapupy/viparu/releases) and extract it into `~/.themes/`,
    keeping the exact folder name. For example,
    `~/.themes/Viparu-Nile-Blue/index.theme` must exist directly inside that folder.
 2. **Enable the GNOME Shell component:** enable the **User Themes** extension
-   and select **Viparu-Nile-Blue** or **Viparu-Brown** as the Shell theme in GNOME Tweaks.
+   and select the installed variant by its exact name as the Shell theme in GNOME Tweaks.
 3. **Select the legacy theme:** in **GNOME Tweaks → Appearance**, select the
    matching name for **Legacy Applications**. Labels may differ between GNOME versions.
 4. **Style native GTK 4/libadwaita apps** (Files, Settings, etc.): open a terminal
@@ -53,7 +54,7 @@ Tweaks does not disable it.** To restore the previous GTK 4 files, run
 
 ## Switching variants
 
-Install both theme folders to keep both variants available. Select the desired
+Install each variant you want to use in its own theme folder. Select the desired
 variant separately for **Legacy Applications** and **Shell** in Tweaks.
 
 If you enabled the GTK 4/libadwaita override, also run `./install-gtk.sh --update`

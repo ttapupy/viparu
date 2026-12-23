@@ -8423,3 +8423,143 @@ login-dialog StEntry {
   background-color: rgba(244, 163, 90, 0.25);
   box-shadow: inset 0 0 0 2px #F9A657;
 }
+
+.quick-toggle:checked {
+  color: #26181D;
+  background-color: #F4A35A;
+}
+
+.quick-toggle:checked:focus {
+  color: #26181D;
+  box-shadow: inset 0 0 0 2px st-transparentize(#F9A657, 0.2) !important;
+  box-shadow: inset 0 0 0 2px st-transparentize(#fef3e9, 0.2) !important;
+  background-color: st-mix(#F9A657, #F4A35A, 5%);
+}
+
+.quick-toggle:checked:focus:hover {
+  background-color: st-mix(#F9A657, st-lighten(#F4A35A, 4%), 5%);
+}
+
+.quick-toggle:checked:hover {
+  color: #26181D;
+  background-color: st-lighten(#F4A35A, 4%);
+}
+
+.quick-toggle:checked:active {
+  color: #26181D;
+  background-color: st-lighten(#F4A35A, 9%);
+}
+
+.quick-toggle:checked:active:hover {
+  background-color: st-lighten(st-lighten(#F4A35A, 9%), 4%);
+}
+
+.quick-toggle:checked:active:focus {
+  background-color: st-mix(#F9A657, st-lighten(#F4A35A, 9%), 5%);
+}
+
+.quick-toggle:checked:insensitive {
+  color: st-transparentize(#26181D, 0.5);
+  background-color: st-darken(#F4A35A, 3%);
+}
+
+.quick-toggle:checked:hover, .quick-toggle:checked:focus, .quick-toggle:checked:focus:hover {
+  color: #104466;
+  box-shadow: inset 0 0 0 2px #104466 !important;
+}
+
+.quick-toggle:checked:hover, .quick-toggle:checked:focus, .quick-toggle:checked:focus:hover {
+  background-color: #F4A35A;
+}
+
+.quick-toggle:checked:insensitive:hover, .quick-toggle:checked:insensitive:focus, .quick-toggle:checked:insensitive:focus:hover {
+  box-shadow: none !important;
+  color: st-transparentize(#26181D, 0.5);
+  background-color: st-darken(#F4A35A, 3%);
+}
+
+.quick-toggle-has-menu .quick-toggle-menu-button:checked {
+  color: #26181D;
+  background-color: #f4af6f;
+}
+
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:focus {
+  color: #26181D;
+  box-shadow: inset 0 0 0 2px st-transparentize(#F9A657, 0.2) !important;
+  box-shadow: inset 0 0 0 2px st-transparentize(#fef3e9, 0.2) !important;
+  background-color: st-mix(#F9A657, #f4af6f, 5%);
+}
+
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:focus:hover {
+  background-color: st-mix(#F9A657, st-lighten(#f4af6f, 4%), 5%);
+}
+
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:hover {
+  color: #26181D;
+  background-color: st-lighten(#f4af6f, 4%);
+}
+
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:active {
+  color: #26181D;
+  background-color: st-lighten(#f4af6f, 9%);
+}
+
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:active:hover {
+  background-color: st-lighten(st-lighten(#f4af6f, 9%), 4%);
+}
+
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:active:focus {
+  background-color: st-mix(#F9A657, st-lighten(#f4af6f, 9%), 5%);
+}
+
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:insensitive {
+  color: st-transparentize(#26181D, 0.5);
+  background-color: st-darken(#f4af6f, 3%);
+}
+
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:hover, .quick-toggle-has-menu .quick-toggle-menu-button:checked:focus, .quick-toggle-has-menu .quick-toggle-menu-button:checked:focus:hover {
+  color: #104466;
+  box-shadow: inset 0 0 0 2px #104466 !important;
+}
+
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:hover, .quick-toggle-has-menu .quick-toggle-menu-button:checked:focus, .quick-toggle-has-menu .quick-toggle-menu-button:checked:focus:hover {
+  background-color: #F4A35A;
+}
+
+.quick-toggle-has-menu .quick-toggle-menu-button:checked:insensitive:hover, .quick-toggle-has-menu .quick-toggle-menu-button:checked:insensitive:focus, .quick-toggle-has-menu .quick-toggle-menu-button:checked:insensitive:focus:hover {
+  box-shadow: none !important;
+  color: st-transparentize(#26181D, 0.5);
+  background-color: st-darken(#f4af6f, 3%);
+}
+
+.quick-toggle-has-menu:checked .quick-toggle-separator {
+  background-color: #b67948;
+}
+
+.quick-settings-system-item .icon-button:hover, .quick-settings-system-item .calendar .calendar-month-header .pager-button:hover, .calendar .calendar-month-header .quick-settings-system-item .pager-button:hover, .quick-settings-system-item .message-notification-group .message-collapse-button:hover, .message-notification-group .quick-settings-system-item .message-collapse-button:hover, .quick-settings-system-item .message .message-header .message-expand-button:hover, .message .message-header .quick-settings-system-item .message-expand-button:hover,
+.quick-settings-system-item .message .message-header .message-close-button:hover,
+.message .message-header .quick-settings-system-item .message-close-button:hover, .quick-settings-system-item .screenshot-ui-show-pointer-button:hover, .quick-settings-system-item .login-dialog-button.next-button:hover, .quick-settings-system-item .login-dialog-button.a11y-button:hover, .quick-settings-system-item .login-dialog-button.cancel-button:hover, .quick-settings-system-item .login-dialog-button.switch-user-button:hover, .quick-settings-system-item .login-dialog-button.login-dialog-auth-menu-button:hover, .quick-settings-system-item .login-dialog-button.login-dialog-session-list-button:hover, .quick-settings-system-item .icon-button:focus, .quick-settings-system-item .calendar .calendar-month-header .pager-button:focus, .calendar .calendar-month-header .quick-settings-system-item .pager-button:focus, .quick-settings-system-item .message-notification-group .message-collapse-button:focus, .message-notification-group .quick-settings-system-item .message-collapse-button:focus, .quick-settings-system-item .message .message-header .message-expand-button:focus, .message .message-header .quick-settings-system-item .message-expand-button:focus,
+.quick-settings-system-item .message .message-header .message-close-button:focus,
+.message .message-header .quick-settings-system-item .message-close-button:focus, .quick-settings-system-item .screenshot-ui-show-pointer-button:focus, .quick-settings-system-item .login-dialog-button.next-button:focus, .quick-settings-system-item .login-dialog-button.a11y-button:focus, .quick-settings-system-item .login-dialog-button.cancel-button:focus, .quick-settings-system-item .login-dialog-button.switch-user-button:focus, .quick-settings-system-item .login-dialog-button.login-dialog-auth-menu-button:focus, .quick-settings-system-item .login-dialog-button.login-dialog-session-list-button:focus, .quick-settings-system-item .icon-button:focus:hover {
+  color: #15547E;
+  background-color: #F4A35A;
+}
+
+.quick-settings-system-item .icon-button:insensitive:hover, .quick-settings-system-item .calendar .calendar-month-header .pager-button:insensitive:hover, .calendar .calendar-month-header .quick-settings-system-item .pager-button:insensitive:hover, .quick-settings-system-item .message-notification-group .message-collapse-button:insensitive:hover, .message-notification-group .quick-settings-system-item .message-collapse-button:insensitive:hover, .quick-settings-system-item .message .message-header .message-expand-button:insensitive:hover, .message .message-header .quick-settings-system-item .message-expand-button:insensitive:hover,
+.quick-settings-system-item .message .message-header .message-close-button:insensitive:hover,
+.message .message-header .quick-settings-system-item .message-close-button:insensitive:hover, .quick-settings-system-item .screenshot-ui-show-pointer-button:insensitive:hover, .quick-settings-system-item .login-dialog-button.next-button:insensitive:hover, .quick-settings-system-item .login-dialog-button.a11y-button:insensitive:hover, .quick-settings-system-item .login-dialog-button.cancel-button:insensitive:hover, .quick-settings-system-item .login-dialog-button.switch-user-button:insensitive:hover, .quick-settings-system-item .login-dialog-button.login-dialog-auth-menu-button:insensitive:hover, .quick-settings-system-item .login-dialog-button.login-dialog-session-list-button:insensitive:hover, .quick-settings-system-item .icon-button:insensitive:focus, .quick-settings-system-item .calendar .calendar-month-header .pager-button:insensitive:focus, .calendar .calendar-month-header .quick-settings-system-item .pager-button:insensitive:focus, .quick-settings-system-item .message-notification-group .message-collapse-button:insensitive:focus, .message-notification-group .quick-settings-system-item .message-collapse-button:insensitive:focus, .quick-settings-system-item .message .message-header .message-expand-button:insensitive:focus, .message .message-header .quick-settings-system-item .message-expand-button:insensitive:focus,
+.quick-settings-system-item .message .message-header .message-close-button:insensitive:focus,
+.message .message-header .quick-settings-system-item .message-close-button:insensitive:focus, .quick-settings-system-item .screenshot-ui-show-pointer-button:insensitive:focus, .quick-settings-system-item .login-dialog-button.next-button:insensitive:focus, .quick-settings-system-item .login-dialog-button.a11y-button:insensitive:focus, .quick-settings-system-item .login-dialog-button.cancel-button:insensitive:focus, .quick-settings-system-item .login-dialog-button.switch-user-button:insensitive:focus, .quick-settings-system-item .login-dialog-button.login-dialog-auth-menu-button:insensitive:focus, .quick-settings-system-item .login-dialog-button.login-dialog-session-list-button:insensitive:focus, .quick-settings-system-item .icon-button:insensitive:focus:hover {
+  color: st-transparentize(#F7F1E3, 0.5);
+  background-color: st-darken(st-mix(#F7F1E3, #1c3c57, 9%), 3%);
+}
+
+.quick-toggle:hover, .quick-toggle:focus, .quick-toggle:focus:hover, .quick-toggle-has-menu .quick-toggle-menu-button:hover, .quick-toggle-has-menu .quick-toggle-menu-button:focus, .quick-toggle-has-menu .quick-toggle-menu-button:focus:hover {
+  color: #FFFFFF;
+  background-color: #3478AF;
+}
+
+.quick-toggle:insensitive:hover, .quick-toggle:insensitive:focus, .quick-toggle:insensitive:focus:hover, .quick-toggle-has-menu .quick-toggle-menu-button:insensitive:hover, .quick-toggle-has-menu .quick-toggle-menu-button:insensitive:focus, .quick-toggle-has-menu .quick-toggle-menu-button:insensitive:focus:hover {
+  color: st-transparentize(#F7F1E3, 0.5);
+  background-color: st-darken(st-mix(#F7F1E3, #1c3c57, 9%), 3%);
+}

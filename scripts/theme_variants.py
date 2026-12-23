@@ -28,17 +28,18 @@ def load_variants(root=ROOT):
             raise ValueError(f"Invalid variant ID: {key!r}")
         required = {"name", "sidebar_base", "sidebar_hover"}
         if (not isinstance(variant, dict) or not required.issubset(variant)
-                or set(variant) - required - {"shell_accent", "shell_toggle_bg", "shell_toggle_fg", "sidebar_selection", "sidebar_tint", "swap_content_surfaces", "gtk_accent", "shell_toggle_focus_fg"}):
+                or set(variant) - required - {"shell_accent", "shell_toggle_bg", "shell_toggle_fg", "sidebar_selection", "sidebar_selection_fg", "sidebar_tint", "swap_content_surfaces", "gtk_accent", "shell_toggle_focus_fg", "shell_checked_focus_bg", "shell_icon_focus_fg", "shell_unchecked_focus_bg", "shell_checked_focus_fg"}):
             raise ValueError(f"Invalid variant definition: {key}")
-        if "swap_content_surfaces" in variant and not isinstance(variant["swap_content_surfaces"], bool):
-            raise ValueError(f"swap_content_surfaces must be a boolean: {key}")
+        for flag in ("swap_content_surfaces",):
+            if flag in variant and not isinstance(variant[flag], bool):
+                raise ValueError(f"{flag} must be a boolean: {key}")
         name = variant["name"]
         if not isinstance(name, str) or not re.fullmatch(r"Viparu-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*", name):
             raise ValueError(f"Invalid theme name: {name!r}")
         if name in names:
             raise ValueError(f"Duplicate theme name: {name}")
         names.add(name)
-        for role in ("sidebar_base", "sidebar_hover", "shell_accent", "shell_toggle_bg", "shell_toggle_fg", "sidebar_selection", "sidebar_tint", "gtk_accent", "shell_toggle_focus_fg"):
+        for role in ("sidebar_base", "sidebar_hover", "shell_accent", "shell_toggle_bg", "shell_toggle_fg", "sidebar_selection", "sidebar_selection_fg", "sidebar_tint", "gtk_accent", "shell_toggle_focus_fg", "shell_checked_focus_bg", "shell_icon_focus_fg", "shell_unchecked_focus_bg", "shell_checked_focus_fg"):
             if role not in variant:
                 continue
             color = variant[role]
@@ -71,10 +72,19 @@ def generate_variant(root=ROOT):
         assignments += f"$gp-shell-toggle-bg: ${variant['shell_toggle_bg']};\n"
     if "shell_toggle_fg" in variant:
         assignments += f"$gp-shell-toggle-fg: ${variant['shell_toggle_fg']};\n"
+    for role in ("shell_unchecked_focus_bg", "shell_checked_focus_fg"):
+        if role in variant:
+            assignments += f"$gp-{role.replace('_', '-')}: ${variant[role]};\n"
+    if "shell_icon_focus_fg" in variant:
+        assignments += f"$gp-shell-icon-focus-fg: ${variant['shell_icon_focus_fg']};\n"
+    if "shell_checked_focus_bg" in variant:
+        assignments += f"$gp-shell-checked-focus-bg: ${variant['shell_checked_focus_bg']};\n"
     if "shell_toggle_focus_fg" in variant:
         assignments += f"$gp-shell-toggle-focus-fg: ${variant['shell_toggle_focus_fg']};\n"
     if "sidebar_selection" in variant:
         assignments += f"$gp-sidebar-selection-bg: ${variant['sidebar_selection']};\n"
+    if "sidebar_selection_fg" in variant:
+        assignments += f"$gp-sidebar-selection-fg: ${variant['sidebar_selection_fg']};\n"
     if "swap_content_surfaces" in variant:
         value = str(variant["swap_content_surfaces"]).lower()
         assignments += f"$gp-swap-content-surfaces: {value};\n"

@@ -91,17 +91,21 @@ class ShellStateTests(unittest.TestCase):
 
     def test_checked_and_unchecked_hover_focus_foregrounds(self):
         for target, checked, interaction in itertools.product(
-                TARGETS, (False, True), (("hover",), ("focus",))):
+                TARGETS, (False, True), (("hover",), ("focus",), ("focus", "hover"))):
             with self.subTest(target=target, checked=checked, interaction=interaction):
                 states = ("checked",) if checked else ()
                 normal_role = (self.variant.get("shell_toggle_fg", "almost_black")
                                if checked else "linen")
                 focus_role = self.variant.get("shell_toggle_focus_fg", normal_role)
+                if checked and "shell_checked_focus_fg" in self.variant:
+                    focus_role = self.variant["shell_checked_focus_fg"]
+                    self.assertEqual(self.style(target, *states, *interaction)["box-shadow"],
+                                     "inset 0 0 0 2px " + self.palette[focus_role])
                 self.assertEqual(self.style(target, *states)["color"], self.palette[normal_role])
                 self.assertEqual(self.style(target, *states, *interaction)["color"],
                                  self.palette[focus_role])
 
-    def test_configured_unchecked_hover_focus_surfaces_are_pale(self):
+    def test_configured_unchecked_hover_focus_surfaces(self):
         if "shell_toggle_focus_fg" not in self.variant:
             # The optional feature must not leak into the default Nile styles.
             pale = mix_hex(self.palette["silver"], self.palette["linen"], 0.7)
@@ -111,10 +115,11 @@ class ShellStateTests(unittest.TestCase):
             return
         pale = mix_hex(self.palette["silver"], self.palette["linen"], 0.7)
         for target, interaction in itertools.product(
-                TARGETS, (("hover",), ("focus",))):
+                TARGETS, (("hover",), ("focus",), ("focus", "hover"))):
             with self.subTest(target=target, interaction=interaction):
-                self.assertEqual(self.style(target, *interaction)["background-color"], pale)
-                self.assertNotEqual(self.style(target)["background-color"], pale)
+                expected = self.palette.get(self.variant.get("shell_unchecked_focus_bg"), pale)
+                self.assertEqual(self.style(target, *interaction)["background-color"], expected)
+                self.assertNotEqual(self.style(target)["background-color"], expected)
 
     def test_checked_background_preserves_active_accent_instead_of_unchecked_pale(self):
         for target in TARGETS:
@@ -128,6 +133,9 @@ class ShellStateTests(unittest.TestCase):
                                     ("active", "st-lighten")):
                 with self.subTest(target=target, state=state):
                     background = self.style(target, "checked", state)["background-color"]
+                    if state in ("hover", "focus") and "shell_checked_focus_bg" in self.variant:
+                        self.assertEqual(background, self.palette[self.variant["shell_checked_focus_bg"]])
+                        continue
                     self.assertIn(base, background)
                     self.assertTrue(background.startswith(function + "("), background)
                     pale = mix_hex(self.palette["silver"], self.palette["linen"], 0.7)

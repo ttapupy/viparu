@@ -29,8 +29,8 @@ headerbar, .titlebar {
     &:hover { background-color: $gp-sidebar-hover-bg; }
     &:selected, &:selected:backdrop {
       background-color: $gp-sidebar-selection-bg;
-      color: $gp-selection-fg;
-      &:hover { background-color: $gp-selection-hover-bg; }
+      color: $gp-sidebar-selection-fg;
+      &:hover { background-color: $gp-sidebar-selection-hover-bg; }
     }
   }
 }
