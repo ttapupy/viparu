@@ -1,6 +1,9 @@
 {
   "nile-blue": {
     "name": "Viparu-Nile-Blue",
+    "header_bg": "nile_ink",
+    "header_hover_tint": "silk_blue",
+    "path_selection_bg": "warm_orange",
     "sidebar_base": "chathams_blue",
     "sidebar_hover": "silk_blue",
     "shell_toggle_bg": "warm_orange",

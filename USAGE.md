@@ -23,7 +23,7 @@ Alternatively, `python3 -B scripts/build-theme.py --variants` creates all three 
 standalone source+compiled directories in `dist/themes/`; copy them into `~/.themes/`
 without renaming them. This does not rebuild or modify local root styles or the desktop.
 
-`Viparu-Nile-Blue` preserves the original appearance unchanged. See the
+`Viparu-Nile-Blue` pairs ink-blue GTK headers with steel-blue header controls and a warm orange Nautilus path selection. See the
 [README screenshots](README.md#screenshots) for Nile Blue, Brown and Emerald. Each variant retains its
 own fixed mixed light/dark appearance for both light and dark requests.
 

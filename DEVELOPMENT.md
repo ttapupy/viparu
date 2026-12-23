@@ -62,7 +62,7 @@ Keep each exact display/folder name. To build only one standalone copy, use
 - `color-palette.scss` and `scss/_variant.scss` are generated; do not edit them manually.
 - `scss/_yaru-colors.scss` maps the shared roles onto Yaru's color API.
 
-`Viparu-Nile-Blue` preserves the original appearance unchanged. `Viparu-Brown`
+`Viparu-Nile-Blue` pairs ink-blue GTK headers with steel-blue header controls and a warm orange Nautilus path selection. `Viparu-Brown`
 uses `mix($cocoa, $rose_taupe, 80%)` for its sidebar base (80% cocoa, 20%
 rose taupe), followed by the existing `mix($gp-sidebar-base, $almost_black, 60%)`
 darkening (60% base, 40% almost black). Its shared sidebar/Shell hover uses

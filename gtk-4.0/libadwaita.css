@@ -5,19 +5,19 @@
 @define-color window_fg_color #26181D;
 @define-color view_bg_color #fcf9f4;
 @define-color view_fg_color #26181D;
-@define-color headerbar_bg_color #26181D;
+@define-color headerbar_bg_color #142C40;
 @define-color headerbar_fg_color #f3eec9;
-@define-color headerbar_backdrop_color #26181D;
-@define-color headerbar_shade_color rgba(38, 24, 29, 0.2);
-@define-color headerbar_darker_shade_color rgba(38, 24, 29, 0.3);
+@define-color headerbar_backdrop_color #142C40;
+@define-color headerbar_shade_color rgba(20, 44, 64, 0.2);
+@define-color headerbar_darker_shade_color rgba(20, 44, 64, 0.3);
 @define-color sidebar_bg_color #1c3c57;
 @define-color sidebar_fg_color #F7F1E3;
 @define-color sidebar_backdrop_color #1c3c57;
-@define-color sidebar_shade_color rgba(38, 24, 29, 0.2);
+@define-color sidebar_shade_color rgba(20, 44, 64, 0.2);
 @define-color secondary_sidebar_bg_color #1c3c57;
 @define-color secondary_sidebar_fg_color #F7F1E3;
 @define-color secondary_sidebar_backdrop_color #1c3c57;
-@define-color secondary_sidebar_shade_color rgba(38, 24, 29, 0.2);
+@define-color secondary_sidebar_shade_color rgba(20, 44, 64, 0.2);
 @define-color card_bg_color #F7F1E3;
 @define-color card_fg_color #26181D;
 @define-color card_shade_color rgba(61, 44, 37, 0.3);
@@ -50,19 +50,19 @@
   --window-fg-color: #26181D;
   --view-bg-color: #fcf9f4;
   --view-fg-color: #26181D;
-  --headerbar-bg-color: #26181D;
+  --headerbar-bg-color: #142C40;
   --headerbar-fg-color: #f3eec9;
-  --headerbar-backdrop-color: #26181D;
-  --headerbar-shade-color: rgba(38, 24, 29, 0.2);
-  --headerbar-darker-shade-color: rgba(38, 24, 29, 0.3);
+  --headerbar-backdrop-color: #142C40;
+  --headerbar-shade-color: rgba(20, 44, 64, 0.2);
+  --headerbar-darker-shade-color: rgba(20, 44, 64, 0.3);
   --sidebar-bg-color: #1c3c57;
   --sidebar-fg-color: #F7F1E3;
   --sidebar-backdrop-color: #1c3c57;
-  --sidebar-shade-color: rgba(38, 24, 29, 0.2);
+  --sidebar-shade-color: rgba(20, 44, 64, 0.2);
   --secondary-sidebar-bg-color: #1c3c57;
   --secondary-sidebar-fg-color: #F7F1E3;
   --secondary-sidebar-backdrop-color: #1c3c57;
-  --secondary-sidebar-shade-color: rgba(38, 24, 29, 0.2);
+  --secondary-sidebar-shade-color: rgba(20, 44, 64, 0.2);
   --card-bg-color: #F7F1E3;
   --card-fg-color: #26181D;
   --card-shade-color: rgba(61, 44, 37, 0.3);
@@ -105,27 +105,27 @@
 }
 
 headerbar, .titlebar {
-  background-color: #26181D;
+  background-color: #142C40;
   background-image: none;
   color: #f3eec9;
   --accent-color: #F9A657;
   --destructive-color: #eb7b6a;
-  --gp-control-hover-bg: #602f29;
-  --gp-control-active-bg: #165167;
+  --gp-control-hover-bg: #234e71;
+  --gp-control-active-bg: #0c5c7a;
   --gp-muted-fg: #AEA69E;
-  --gp-control-bg: #3b2d2e;
-  --gp-control-idle-bg: #4f433f;
+  --gp-control-bg: #2a3f4e;
+  --gp-control-idle-bg: #41535b;
   --gp-control-outline: rgba(243, 238, 201, 0.5);
-  --window-bg-color: #26181D;
+  --window-bg-color: #142C40;
   --window-fg-color: #f3eec9;
-  --view-bg-color: #26181D;
+  --view-bg-color: #142C40;
   --view-fg-color: #f3eec9;
-  --card-bg-color: #602f29;
+  --card-bg-color: #234e71;
   --card-fg-color: #f3eec9;
 }
 
 headerbar:backdrop, .titlebar:backdrop {
-  background-color: #26181D;
+  background-color: #142C40;
   color: #f3eec9;
 }
 
@@ -158,8 +158,13 @@ headerbar entry, .titlebar entry {
   caret-color: var(--window-fg-color);
 }
 
+.nautilus-window headerbar .linked > entry text selection {
+  background-color: #F4A35A;
+  color: #142C40;
+}
+
 toolbarview > .top-bar {
-  background-color: #26181D;
+  background-color: #142C40;
   color: #f3eec9;
 }
 
@@ -178,7 +183,7 @@ toolbarview > .top-bar headerbar, toolbarview > .top-bar headerbar:backdrop {
   color: #f3eec9;
   --accent-color: #F9A657;
   --destructive-color: #eb7b6a;
-  --gp-control-hover-bg: #602f29;
+  --gp-control-hover-bg: #234e71;
   --gp-control-active-bg: #106587;
   --gp-muted-fg: #AEA69E;
   --gp-control-bg: #324e62;
@@ -188,7 +193,7 @@ toolbarview > .top-bar headerbar, toolbarview > .top-bar headerbar:backdrop {
   --window-fg-color: #f3eec9;
   --view-bg-color: #1c3c57;
   --view-fg-color: #f3eec9;
-  --card-bg-color: #602f29;
+  --card-bg-color: #234e71;
   --card-fg-color: #f3eec9;
   --window-fg-color: #F7F1E3;
   --view-fg-color: #F7F1E3;
