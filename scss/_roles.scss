@@ -11,13 +11,13 @@ $gp-card-bg: if($gp-swap-content-surfaces, $gp-pale-bg, $linen);
 $gp-fg: $almost_black;
 $gp-muted-fg: $dorado;
 $gp-border: rgba($english_walnut, 0.3);
-$gp-window-border-color: $tulip_tree;
+$gp-window-border-color: $burnt_coral;
 $gp-window-border-width: 1px;
 $gp-window-content-padding: 0px;
 $gp-window-border-inset: 0px;
 $gp-window-border-radius: 15px;
 // Opaque so the outline has the same color over light content and dark sidebars.
-$gp-window-border-backdrop-color: mix($gp-window-border-color, $almost_black, 70%);
+$gp-window-border-backdrop-color: $silver;
 
 // Window control dots have separate colors; glyphs appear on hover or focus.
 $gp-window-minimize-bg: $tulip_tree;

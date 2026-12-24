@@ -9160,12 +9160,12 @@ window.csd:not(.maximized):not(.fullscreen) {
 }
 
 window.csd:not(.maximized):not(.fullscreen) decoration {
-  border: 1px solid #E2B93E;
+  border: 1px solid #E5633B;
   border-radius: 15px;
 }
 
 window.csd:not(.maximized):not(.fullscreen) decoration:backdrop {
-  border-color: #aa8934;
+  border-color: #C0C8CA;
 }
 
 window.csd:not(.maximized):not(.fullscreen) headerbar {

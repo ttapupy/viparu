@@ -304,14 +304,14 @@ popover {
 window.csd:not(.maximized):not(.fullscreen) {
   border: none;
   padding: 0px;
-  outline: 1px solid #E2B93E;
+  outline: 1px solid #E5633B;
   outline-offset: -1px;
   --window-radius: 15px;
   border-radius: 15px;
 }
 
 window.csd:not(.maximized):not(.fullscreen):backdrop {
-  outline-color: #aa8934;
+  outline-color: #C0C8CA;
 }
 
 switch:checked:not(:disabled), switch:checked:not(:disabled):not(:backdrop), :backdrop switch:checked:not(:disabled):backdrop {

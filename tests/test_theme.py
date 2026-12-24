@@ -88,7 +88,7 @@ class ThemeTests(unittest.TestCase):
         self.assertNotIn("-st-accent-fg-color", css)
         self.assertNotIn("$gp-", css)
 
-    def test_inset_window_outline_stays_rounded_and_darkens_in_backdrop(self):
+    def test_inset_window_outline_stays_rounded_and_turns_silver_in_backdrop(self):
         try:
             gi = importlib.import_module("gi")
             gi.require_version("Gtk", "4.0")
@@ -159,7 +159,8 @@ class ThemeTests(unittest.TestCase):
                                 assert match is not None
                                 channels = [float(value) for value in match.group(1).split(",")]
                                 colors.append(channels if len(channels) == 4 else channels + [1.0])
-                        self.assertTrue(all(dim < bright for dim, bright in zip(colors[1][:3], colors[0][:3])))
+                        self.assertEqual(colors[0][:3], [229, 99, 59])  # burnt_coral
+                        self.assertEqual(colors[1][:3], [192, 200, 202])  # silver
                         self.assertEqual(colors[0][3], 1.0)
                         self.assertEqual(colors[1][3], 1.0)
                     finally:

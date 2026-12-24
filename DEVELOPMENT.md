@@ -132,7 +132,7 @@ The 18px window dots use `tulip_tree` for minimize, `cascade` for maximize,
 folders. Native hit targets and header sizing are retained.
 
 The GTK 4 user layer paints toolbar backgrounds outside backdrop-faded handles.
-Its single 1px outline becomes an opaque darker mix when inactive, keeping the
+Its single 1px outline switches from burnt coral (`#E5633B`) to opaque light gray (`silver`) when inactive, keeping the
 same edge color over light and dark surfaces. Switches and grouped choices use
 control roles independently of selection colors (`ocean` for Brown,
 `emerald_green` for Emerald).
